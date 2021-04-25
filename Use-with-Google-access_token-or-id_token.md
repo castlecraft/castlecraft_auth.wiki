@@ -67,15 +67,24 @@ Success response will be,
 ```json
 {
  ...
- "castlecraft_jwks_url": "https://www.googleapis.com/oauth2/v3/certs",
  "castlecraft_allowed_aud": ["424911365001.apps.googleusercontent.com"],
- "castlecraft_create_user_on_auth": 1
+ "castlecraft_auth_introspect_bearer": 1,
+ "castlecraft_auth_jwt": 1,
+ "castlecraft_client_id": "424911365001.apps.googleusercontent.com",
+ "castlecraft_client_secret": "client_secret",
+ "castlecraft_create_user_on_auth": 1,
+ "castlecraft_introspect_token_key": "access_token",
+ "castlecraft_introspect_url": "https://www.googleapis.com/oauth2/v1/tokeninfo",
+ "castlecraft_jwks_url": "https://www.googleapis.com/oauth2/v3/certs",
+ "castlecraft_userinfo_url": "https://openidconnect.googleapis.com/v1/userinfo"
 }
 ```
 
+Warning: Use ONLY one of the available auth methods, `castlecraft_auth_introspect_bearer` or `castlecraft_auth_jwt`.
+
 ## Example request:
 
-Use the `id_token` to make requests to custom apps.
+Use the `id_token` or `access_token` to make requests to custom apps.
 
 ```
 GET /api/method/frappe.integrations.oauth2.openid_profile HTTP/1.1
